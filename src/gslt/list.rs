@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::gslt::GsltManager;
 use crate::gslt::GsltData;
+use crate::gslt::GsltList;
 use crate::gslt::encode;
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -13,14 +14,10 @@ pub struct GsltListResponse {
 #[derive(Debug, Serialize, Deserialize)]
 pub struct GsltListResponseData {
     servers: Vec<GsltData>,
-	is_banned: bool,
-	expires: u32,
-	actor: String,
-	last_action_time: u32
-}
-
-pub trait GsltList {
-    fn get_list(&self) -> Result<GsltListResponse>;
+    is_banned: bool,
+    expires: u32,
+    actor: String,
+    last_action_time: u32
 }
 
 impl GsltList for GsltManager {

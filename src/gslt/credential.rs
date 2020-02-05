@@ -2,6 +2,7 @@ use anyhow::*;
 use serde::{Deserialize, Serialize};
 
 use crate::gslt::GsltManager;
+use crate::gslt::GsltCredential;
 use crate::gslt::encode;
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -13,10 +14,6 @@ pub struct GsltCredentialResponse {
 pub struct GsltCredentialData {
     steamid: String,
     login_token: String
-}
-
-pub trait GsltCredential {
-    fn create_gslt(&self, app_id: u32, memo: impl Into<String>) -> Result<GsltCredentialResponse>;
 }
 
 impl GsltCredential for GsltManager {
