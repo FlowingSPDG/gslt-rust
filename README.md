@@ -12,7 +12,7 @@ see `examples` directory.
 
 basically, Create `GsltManager` with your own `STEAM_WEB_API_KEY`,
 
-and `list::GsltList`, `credential::GsltCredential`, etc...(still developing) according to the API you want to use.
+and `GsltList`, `GsltCredential`, etc...(still developing) according to the API you want to use.
 
 ```rs
 // example::create gslt token
@@ -22,7 +22,7 @@ and `list::GsltList`, `credential::GsltCredential`, etc...(still developing) acc
 use anyhow::Result;
 use gslt_rust::gslt::{
     GsltManager,
-    credential::GsltCredential
+    GsltCredential
 };
 
 fn main() -> Result<()> {
